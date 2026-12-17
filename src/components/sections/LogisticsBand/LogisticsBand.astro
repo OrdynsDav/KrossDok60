@@ -1,8 +1,17 @@
 ---
-import Section from "@/components/shared/Section/Section.astro"
-import styles from "./LogisticsBand.module.scss"
+import Section from "@/components/shared/Section/Section.astro";
+import SectionHead from "@/components/shared/SectionHead/SectionHead.astro";
+import styles from "./LogisticsBand.module.scss";
+import { siteConfig } from "@/config/site";
+import Text from "@/components/shared/Text/Text.astro";
+import Button from "@/components/shared/Button/Button.astro";
+
+const { title, link } = siteConfig.logisticsBand;
 ---
 
-<Section class={styles.root}>
-  LogisticsBand
+<Section id="logistics-band" class={styles.root}>
+  <div class={styles.wrapper}>
+    <Text class={styles.title} as="h2" size="lg" leading="tight" weight="semibold">{title}</Text>
+    <Button href={link.href}>{link.title}</Button>
+  </div>
 </Section>

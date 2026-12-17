@@ -49,6 +49,11 @@ const canonical = Astro.site
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <style>
+      :root {
+        scroll-behavior: smooth;
+      }
+    </style>
   </head>
   <body>
     <slot />

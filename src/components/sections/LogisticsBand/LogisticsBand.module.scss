@@ -1,2 +1,16 @@
 .root {
+  background-color: $color-surface-accent;
+}
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap-sm;
+}
+
+.title {
+    color: $color-primary;
+    max-width: 46rem;
 }

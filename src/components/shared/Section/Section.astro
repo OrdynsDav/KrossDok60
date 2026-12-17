@@ -10,10 +10,16 @@ interface Props {
 }
 
 const { id, alt, class: className } = Astro.props
+const headingId = id && Astro.slots.has("head") ? `${id}-heading` : undefined
 ---
 
-<section id={id} class={cn(styles.section, alt && styles.alt, className)}>
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class={cn(styles.section, alt && styles.alt, className)}
+>
   <Container>
+    <slot name="head" />
     <slot />
   </Container>
 </section>
