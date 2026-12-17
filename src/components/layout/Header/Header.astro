@@ -1,7 +1,29 @@
 ---
-import styles from "./Header.module.scss"
+import Container from "@/components/shared/Container/Container.astro";
+import styles from "./Header.module.scss";
+import logo from "@/assets/logo.svg?raw";
 ---
 
-<header class={styles.root}>
-  Header
+<header class={styles.root} data-site-header>
+  <Container>
+    <div
+      class={styles.logo}
+      role="img"
+      aria-label="Логотип компании «Кросс-док 60»"
+      set:html={logo}
+    />
+  </Container>
 </header>
+
+<script>
+  const header = document.querySelector("[data-site-header]");
+
+  if (header) {
+    const updateHeader = () => {
+      header.setAttribute("data-scrolled", String(window.scrollY > 16));
+    };
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  }
+</script>

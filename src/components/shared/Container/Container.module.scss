@@ -1,0 +1,8 @@
+@layer base {
+  .container {
+    max-width: 90rem;
+    width: 100%;
+    padding-inline: clamp(0.75rem, 0.5rem + 3.5vw, 4rem);
+    margin-inline: auto;
+  }
+}

@@ -44,37 +44,39 @@ $leadings: (
   "relaxed": $leading-relaxed,
 );
 
-.text {
-  margin: 0;
+@layer base {
+  .text {
+    margin: 0;
 
-  @each $key, $value in $sizes {
-    &[data-fluid="vw"][data-size="#{$key}"] {
-      font-size: $value;
+    @each $key, $value in $sizes {
+      &[data-fluid="vw"][data-size="#{$key}"] {
+        font-size: $value;
+      }
     }
-  }
-  @each $key, $value in $sizes-cq {
-    &[data-fluid="cqi"][data-size="#{$key}"] {
-      font-size: $value;
+    @each $key, $value in $sizes-cq {
+      &[data-fluid="cqi"][data-size="#{$key}"] {
+        font-size: $value;
+      }
     }
-  }
-  @each $key, $value in $sizes-static {
-    &[data-fluid="none"][data-size="#{$key}"] {
-      font-size: $value;
+    @each $key, $value in $sizes-static {
+      &[data-fluid="none"][data-size="#{$key}"] {
+        font-size: $value;
+      }
     }
-  }
-  @each $key, $value in $variants {
-    &[data-variant="#{$key}"] {
-      color: $value;
+    @each $key, $value in $variants {
+      &[data-variant="#{$key}"] {
+        color: $value;
+      }
     }
-  }
-  @each $key, $value in $weights {
-    &[data-weight="#{$key}"] {
-      font-weight: $value;
+    @each $key, $value in $weights {
+      &[data-weight="#{$key}"] {
+        font-weight: $value;
+      }
     }
-  }
-  @each $key, $value in $leadings {
-    &[data-leading="#{$key}"] {
-      line-height: $value;
+    @each $key, $value in $leadings {
+      &[data-leading="#{$key}"] {
+        line-height: $value;
+      }
     }
   }
 }

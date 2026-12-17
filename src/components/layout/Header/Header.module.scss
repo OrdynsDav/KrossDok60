@@ -1,2 +1,41 @@
 .root {
+  position: fixed;
+  z-index: 999;
+  inset-block-start: 0;
+  width: 100%;
+  padding-block: clamp(0.5rem, 1vw, 0.75rem);
+  background-color: transparent;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+
+  &[data-scrolled="true"] {
+    background-color: $color-white;
+    box-shadow: 0 0.25rem 1rem rgba(20, 35, 58, 0.12);
+
+    .logo {
+      color: $color-primary;
+    }
+  }
+}
+
+.logo {
+  display: block;
+  width: clamp(7.5rem, 15vw, 11.875rem);
+  color: $color-white;
+  line-height: 0;
+  transition: color 200ms ease;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .logo {
+    transition: none;
+  }
 }

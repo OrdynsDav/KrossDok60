@@ -1,6 +1,7 @@
 ---
 import { cn } from "@/lib/cn"
 import styles from "./Section.module.scss"
+import Container from "../Container/Container.astro"
 
 interface Props {
   id?: string
@@ -12,7 +13,7 @@ const { id, alt, class: className } = Astro.props
 ---
 
 <section id={id} class={cn(styles.section, alt && styles.alt, className)}>
-  <div class={styles.wrap}>
+  <Container>
     <slot />
-  </div>
+  </Container>
 </section>
