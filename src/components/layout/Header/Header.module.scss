@@ -6,8 +6,8 @@
   padding-block: clamp(0.5rem, 1vw, 0.75rem);
   background-color: transparent;
   transition:
-    background-color 200ms ease,
-    box-shadow 200ms ease;
+    background-color 350ms ease,
+    box-shadow 350ms ease;
 
   &[data-scrolled="true"] {
     background-color: $color-white;
@@ -24,7 +24,7 @@
   width: clamp(7.5rem, 15vw, 11.875rem);
   color: $color-white;
   line-height: 0;
-  transition: color 200ms ease;
+  transition: color 350ms ease;
 
   svg {
     display: block;
