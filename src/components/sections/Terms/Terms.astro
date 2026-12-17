@@ -4,9 +4,9 @@ import SectionHead from "@/components/shared/SectionHead/SectionHead.astro"
 import styles from "./Terms.module.scss"
 import { siteConfig } from "@/config/site"
 
-const { title, label } = siteConfig.terms
+const { title } = siteConfig.terms
 ---
 
 <Section id="terms" class={styles.root}>
-  <SectionHead slot="head" id="terms-heading" title={title} label={label} />
+  <SectionHead slot="head" id="terms-heading" title={title} />
 </Section>

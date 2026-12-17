@@ -4,7 +4,7 @@ import SectionHead from "@/components/shared/SectionHead/SectionHead.astro";
 import styles from "./Advantages.module.scss";
 import { siteConfig } from "@/config/site";
 
-const { title, label } = siteConfig.advantages;
+const { title } = siteConfig.advantages;
 ---
 
 <Section id="advantages" class={styles.root}>
@@ -12,6 +12,5 @@ const { title, label } = siteConfig.advantages;
     slot="head"
     id="advantages-heading"
     title={title}
-    label={label}
   />
 </Section>
