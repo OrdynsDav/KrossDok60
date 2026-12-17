@@ -1,0 +1,15 @@
+---
+import Section from "@/components/shared/Section/Section.astro";
+import styles from "./Services.module.scss";
+import { siteConfig } from "@/config/site";
+import Text from "@/components/shared/Text/Text.astro";
+
+const { title, label } = siteConfig.services;
+---
+
+<Section id="services" class={styles.root}>
+  <Text size="xl" fluid="cqi" weight="semibold">
+    {title}
+  </Text>
+  <Text variant="muted">{label}</Text>
+</Section>

@@ -1,0 +1,20 @@
+---
+import { cn } from "@/lib/cn";
+import styles from "./Button.module.scss";
+
+interface Props {
+  href?: string;
+  variant?: "primary" | "ghost";
+  class?: string;
+}
+
+const { href, variant = "primary", class: className } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={href}
+  class={cn(styles.root, variant === "ghost" && styles.ghost, className)}
+>
+  <slot />
+</Tag>

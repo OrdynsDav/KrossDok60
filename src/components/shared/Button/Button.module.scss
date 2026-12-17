@@ -1,0 +1,36 @@
+@layer base {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #002a5a;
+    border-radius: 0.5rem;
+    background: #002a5a;
+    color: #fff;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: $leading-tight;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background: transparent;
+      color: #002a5a;
+    }
+  }
+
+  .ghost {
+    background: transparent;
+    color: #002a5a;
+
+    &:hover {
+      background: #002a5a;
+      color: #fff;
+    }
+  }
+}

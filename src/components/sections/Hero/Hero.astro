@@ -1,0 +1,47 @@
+---
+import Section from "@/components/shared/Section/Section.astro";
+import styles from "./Hero.module.scss";
+import { siteConfig } from "@/config/site";
+import Text from "@/components/shared/Text/Text.astro";
+import Button from "@/components/shared/Button/Button.astro";
+import { cn } from "@/lib/cn";
+import Image from "astro/components/Image.astro";
+import heroImg from "@/assets/hero.png";
+
+const { title, label, links } = siteConfig.hero;
+---
+
+<Section class={styles.root}>
+  <Image
+    src={heroImg}
+    alt="Фоновое изображение главной секции"
+    class={styles.bgImage}
+    loading="eager"
+  />
+  <div class={styles.content}>
+    <Text
+      as="h1"
+      size="3xl"
+      fluid="cqi"
+      weight="semibold"
+      leading="tight"
+      variant="paper"
+    >
+      {title}
+    </Text>
+    <Text variant="paper">{label}</Text>
+    <div class={styles.actions}>
+      {links.map(({ href, label, variant }) => {
+        return (
+          <Button
+            class={cn(styles.btn, variant == "ghost" && styles.btnGhost)}
+            href={href}
+            variant={variant ? "ghost" : "primary"}
+          >
+            {label}
+          </Button>
+        );
+      })}
+    </div>
+  </div>
+</Section>
