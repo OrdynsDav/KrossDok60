@@ -1,4 +1,5 @@
 import { advantagesItems } from "@/data/advantages-items";
+import { processItems } from "@/data/process-items";
 import { servicesItems } from "@/data/services-items";
 
 const contacts = {
@@ -46,6 +47,7 @@ export const siteConfig = {
     title: "Как проходит перевозка",
     label:
       "Опытные менеджеры рассчитают варианты перевозки, сообщат, где находится груз и когда он будет доставлен. Гарантируем оперативность и качество.",
+    items: processItems
   },
   terms: {
     title: "Условия работы",

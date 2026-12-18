@@ -1,2 +1,120 @@
-.root {
+$number-size: 2.75rem;
+$icon-size: 4.5rem;
+$arrow-size: 1.75rem;
+$row-gap: $gap-xl;
+$col-gap: $gap-lg;
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap-2xl;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up("sm") {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $row-gap $col-gap;
+  }
+
+  @include up("md") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include up("lg") {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: $gap-md;
+  text-align: center;
+
+  // 1 колонка: стрелка между шагами смотрит вниз
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(#{$row-gap} / -2);
+    width: $arrow-size;
+    height: $arrow-size;
+    background-color: $color-focus;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h19M15 6l6 6-6 6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transform: translate(-50%, 50%) rotate(90deg);
+  }
+
+  // 2 колонки: стрелка вправо, в конце ряда (2, 4) её нет
+  @include up("sm") {
+    &:not(:last-child)::after {
+      left: auto;
+      bottom: auto;
+      right: calc(#{$col-gap} / -2);
+      top: calc(
+        #{$number-size} + #{$gap-md} + #{$icon-size} / 2 - #{$arrow-size} / 2
+      );
+      transform: translateX(50%);
+    }
+
+    &:nth-child(2n)::after {
+      display: none;
+    }
+  }
+
+  // 3 колонки: конец ряда — каждый третий шаг
+  @include up("md") {
+    &:nth-child(2n)::after {
+      display: block;
+    }
+
+    &:nth-child(3n)::after {
+      display: none;
+    }
+  }
+
+  // 6 колонок: один ряд, стрелки везде, кроме последнего шага
+  @include up("lg") {
+    &:nth-child(3n)::after {
+      display: block;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: $number-size;
+  height: $number-size;
+  border-radius: 50%;
+  background-color: $color-primary;
+  color: $color-text-on-primary;
+  font-family: var(--font-head);
+  font-size: $text-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.icon {
+  width: $icon-size;
+  height: $icon-size;
+  color: $color-primary;
+  fill: none;
+  stroke: $color-primary;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// иконки, нарисованные заливкой (например, «Заявка»)
+.filled {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.1; // чуть утолщает линии, чтобы совпасть по весу с остальными
 }
