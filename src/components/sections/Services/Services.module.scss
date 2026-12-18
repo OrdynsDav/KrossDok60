@@ -1,2 +1,63 @@
-.root {
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $gap-lg $gap-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up("lg") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+  padding-top: $gap-sm;
+  border-top: 3px solid $color-primary;
+}
+
+.number {
+  font-weight: $font-weight-medium;
+  font-size: fluid(2.5, 4); // 40 -> 64px
+
+  // Основной стиль: контурная цифра
+  color: transparent;
+  -webkit-text-stroke: 0.09375rem $color-primary;
+  text-stroke: 0.09375rem $color-primary;
+  paint-order: stroke fill;
+
+  // Фолбэк для сред/браузеров без поддержки обводки
+  @supports not (-webkit-text-stroke: 0.09375rem #000) {
+    color: $color-primary;
+  }
+
+  // Режим высокой контрастности (Windows)
+  @media (forced-colors: active) {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+    text-stroke: 0;
+  }
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-sm $gap-md;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text {
+  max-width: 32rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: $color-text-on-light;
 }

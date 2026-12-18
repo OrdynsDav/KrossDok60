@@ -1,2 +1,55 @@
 .root {
+  background-color: $color-surface;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up("sm") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.item {
+  position: relative;
+  isolation: isolate; // чтобы z-index: -1 у иконки не уходил под фон карточки
+  overflow: hidden;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-height: 13rem;
+  padding: $gap-lg;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    max-width: 26rem;
+    color: $color-text-muted;
+  }
+}
+
+.watermark {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -1.5rem;
+  z-index: -1;
+  width: 10rem;
+  height: 10rem;
+  fill: none;
+  stroke: $color-surface-accent;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }

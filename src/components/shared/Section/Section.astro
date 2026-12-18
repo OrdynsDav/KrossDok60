@@ -1,16 +1,16 @@
 ---
-import { cn } from "@/lib/cn"
-import styles from "./Section.module.scss"
-import Container from "../Container/Container.astro"
+import { cn } from "@/lib/cn";
+import styles from "./Section.module.scss";
+import Container from "../Container/Container.astro";
 
 interface Props {
-  id?: string
-  alt?: boolean
-  class?: string
+  id?: string;
+  alt?: boolean;
+  class?: string;
 }
 
-const { id, alt, class: className } = Astro.props
-const headingId = id && Astro.slots.has("head") ? `${id}-heading` : undefined
+const { id, alt, class: className } = Astro.props;
+const headingId = id && Astro.slots.has("head") ? `${id}-heading` : undefined;
 ---
 
 <section
@@ -19,7 +19,9 @@ const headingId = id && Astro.slots.has("head") ? `${id}-heading` : undefined
   class={cn(styles.section, alt && styles.alt, className)}
 >
   <Container>
-    <slot name="head" />
-    <slot />
+    <div class={styles.wrapper}>
+      <slot name="head" />
+      <slot />
+    </div>
   </Container>
 </section>

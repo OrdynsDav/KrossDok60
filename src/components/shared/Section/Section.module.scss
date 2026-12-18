@@ -1,6 +1,12 @@
 @layer base {
   .section {
-    padding-block: clamp(4rem, 3.25rem + 3.75vw, 6.25rem);
+    padding-block: $gap-2xl;
+  }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-xl;
   }
 
   .alt {

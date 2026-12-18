@@ -1,3 +1,6 @@
+import { advantagesItems } from "@/data/advantages-items";
+import { servicesItems } from "@/data/services-items";
+
 const contacts = {
   phone: "+79118981938",
   mail: "narek.rafikovich@yandex.ru",
@@ -20,9 +23,16 @@ export const siteConfig = {
   services: {
     title: "Услуги",
     label: "Полный комплекс услуг по доставке и хранению груза.",
+    items: servicesItems,
+    text: "Не нашли нужную услугу? Опишите задачу, менеджер подберёт решение.",
+    link: {
+      label: "Обсудить задачу",
+      href: "#contacts"
+    }
   },
   advantages: {
     title: "Преимущества",
+    items: advantagesItems
   },
   logisticsBand: {
     title:
@@ -33,7 +43,7 @@ export const siteConfig = {
     },
   },
   process: {
-    title: "Как мы работаем",
+    title: "Как проходит перевозка",
     label:
       "Опытные менеджеры рассчитают варианты перевозки, сообщат, где находится груз и когда он будет доставлен. Гарантируем оперативность и качество.",
   },
