@@ -2,6 +2,7 @@
 import Container from "@/components/shared/Container/Container.astro";
 import styles from "./Header.module.scss";
 import logo from "@/assets/logo.svg?raw";
+import burgerIcon from "@/assets/icons/burger.svg?raw";
 import { headerRoutes, sectionRoutes } from "@/data/routes";
 ---
 
@@ -15,7 +16,24 @@ import { headerRoutes, sectionRoutes } from "@/data/routes";
       >
         <span set:html={logo} />
       </a>
-      <nav class={styles.nav} aria-label="Основная навигация">
+      <button
+        class={styles.menuToggle}
+        type="button"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        data-menu-toggle
+      >
+        <span class={styles.menuIcon} aria-hidden="true" set:html={burgerIcon} />
+      </button>
+      <nav
+        id="site-navigation"
+        class={styles.nav}
+        aria-label="Основная навигация"
+        data-site-navigation
+        aria-hidden="true"
+        inert
+      >
         {headerRoutes.map((route) => (
           <a class={styles.link} href={`#${route.id}`}>
             {route.label}
@@ -30,11 +48,57 @@ import { headerRoutes, sectionRoutes } from "@/data/routes";
   const header = document.querySelector("[data-site-header]");
 
   if (header) {
+    const menuToggle = header.querySelector<HTMLButtonElement>(
+      "[data-menu-toggle]",
+    );
+    const navigation = header.querySelector<HTMLElement>(
+      "[data-site-navigation]",
+    );
+
     const updateHeader = () => {
       header.setAttribute("data-scrolled", String(window.scrollY > 16));
     };
 
+    const setMenuOpen = (open: boolean) => {
+      const isMobile = window.matchMedia("(max-width: 63.999rem)").matches;
+      const menuVisible = isMobile && open;
+      header.setAttribute("data-menu-open", String(menuVisible));
+      navigation?.setAttribute("aria-hidden", String(isMobile && !menuVisible));
+      navigation?.toggleAttribute("inert", isMobile && !menuVisible);
+      menuToggle?.setAttribute("aria-expanded", String(menuVisible));
+      menuToggle?.setAttribute(
+        "aria-label",
+        menuVisible ? "Закрыть меню" : "Открыть меню",
+      );
+      document.body.style.overflow = menuVisible ? "hidden" : "";
+    };
+
     updateHeader();
+    setMenuOpen(false);
     window.addEventListener("scroll", updateHeader, { passive: true });
+
+    menuToggle?.addEventListener("click", () => {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    navigation?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        header.getAttribute("data-menu-open") === "true"
+      ) {
+        setMenuOpen(false);
+        menuToggle?.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.matchMedia("(min-width: 64rem)").matches) {
+        setMenuOpen(false);
+      }
+    });
   }
 </script>
