@@ -1,2 +1,88 @@
-.root {
+.layout {
+  display: grid;
+  gap: $gap-xl;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.groups {
+  display: grid;
+  gap: $gap-lg;
+}
+
+.label {
+  margin: 0 0 $gap-2xs;
+  font-size: $text-xs;
+  font-weight: $font-weight-semibold;
+  line-height: $leading-tight;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.list {
+  margin: 0;
+}
+
+.item {
+  display: grid;
+  gap: $gap-xs;
+  padding: $gap-xs 0;
+  border-bottom: 1px solid $color-border;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: 9.5rem 1fr;
+    gap: $gap-sm;
+    align-items: baseline;
+  }
+
+  dt {
+    color: $color-text-muted;
+    font-size: $text-sm;
+  }
+
+  dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column; // два телефона — каждый с новой строки
+    align-items: flex-start;
+    gap: $gap-2xs;
+    font-weight: $font-weight-medium;
+    color: $color-text-on-light;
+  }
+}
+
+.link {
+    @include hover-focus {
+        text-decoration: underline;
+    }
+}
+
+.cta {
+  display: grid;
+  gap: $gap-sm;
+  align-content: start;
+  padding: $gap-lg;
+  border-radius: $radius-lg;
+  background: $color-surface-accent;
+}
+
+.ctaTitle {
+  margin: 0;
+  font-size: $text-lg;
+  line-height: $leading-tight;
+}
+
+.ctaText {
+  margin: 0;
+  color: $color-text-on-light;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-2xs;
 }

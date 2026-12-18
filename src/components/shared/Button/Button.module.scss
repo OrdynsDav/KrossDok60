@@ -18,7 +18,7 @@
       background 0.15s,
       color 0.15s;
 
-    &:hover {
+    @include hover-focus {
       background: transparent;
       color: #002a5a;
     }
@@ -28,7 +28,7 @@
     background: transparent;
     color: #002a5a;
 
-    &:hover {
+    @include hover-focus {
       background: #002a5a;
       color: #fff;
     }

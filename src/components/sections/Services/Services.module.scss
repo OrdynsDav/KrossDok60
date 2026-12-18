@@ -46,18 +46,3 @@
     text-stroke: 0;
   }
 }
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $gap-sm $gap-md;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.text {
-  max-width: 32rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: $color-text-on-light;
-}

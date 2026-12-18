@@ -3,10 +3,57 @@ import Section from "@/components/shared/Section/Section.astro";
 import SectionHead from "@/components/shared/SectionHead/SectionHead.astro";
 import styles from "./Contacts.module.scss";
 import { siteConfig } from "@/config/site";
+import Button from "@/components/shared/Button/Button.astro";
+import Text from "@/components/shared/Text/Text.astro";
 
-const { title } = siteConfig.contacts;
+const { title, groups, cta } = siteConfig.contacts;
 ---
 
 <Section id="contacts" class={styles.root}>
   <SectionHead slot="head" id="contacts-heading" title={title} />
+
+  <div class={styles.layout}>
+    <div class={styles.groups}>
+      {
+        groups.map((group) => (
+          <div>
+            <p class={styles.label}>{group.title}</p>
+            <dl class={styles.list}>
+              {group.items.map((item) => (
+                <div class={styles.item}>
+                  <dt>{item.term}</dt>
+                  <dd>
+                    {item.lines.map((line) =>
+                      line.href ? (
+                        <a class={styles.link} href={line.href}>{line.text}</a>
+                      ) : (
+                        <span>{line.text}</span>
+                      ),
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))
+      }
+    </div>
+
+    <aside class={styles.cta}>
+      <Text class={styles.ctaTitle} as="h3" weight="semibold" size="lg">{cta.title}</Text>
+      <Text class={styles.ctaText}>{cta.text}</Text>
+      <div class={styles.actions}>
+        {
+          cta.links.map((link) => (
+            <Button
+              variant={link.variant}
+              href={link.href}
+            >
+              {link.label}
+            </Button>
+          ))
+        }
+      </div>
+    </aside>
+  </div>
 </Section>

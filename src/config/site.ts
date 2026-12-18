@@ -1,4 +1,5 @@
 import { advantagesItems } from "@/data/advantages-items";
+import { contactsGroups, contactsLinks, phones } from "@/data/contacts";
 import { processItems } from "@/data/process-items";
 import { servicesItems } from "@/data/services-items";
 import { termsItems } from "@/data/terms-items";
@@ -29,12 +30,12 @@ export const siteConfig = {
     text: "Не нашли нужную услугу? Опишите задачу, менеджер подберёт решение.",
     link: {
       label: "Обсудить задачу",
-      href: "#contacts"
-    }
+      href: "#contacts",
+    },
   },
   advantages: {
     title: "Преимущества",
-    items: advantagesItems
+    items: advantagesItems,
   },
   logisticsBand: {
     title:
@@ -48,20 +49,27 @@ export const siteConfig = {
     title: "Как проходит перевозка",
     label:
       "Опытные менеджеры рассчитают варианты перевозки, сообщат, где находится груз и когда он будет доставлен. Гарантируем оперативность и качество.",
-    items: processItems
+    items: processItems,
   },
   terms: {
     title: "Условия работы",
     items: termsItems,
     ctaPanel: {
-      title: "Уточните, возможна ли перевозка вашего груза по нужному направлению.",
+      title:
+        "Уточните, возможна ли перевозка вашего груза по нужному направлению.",
       link: {
         href: "#contacts",
-        label: "Узнать условия"
-      }
-    }
+        label: "Узнать условия",
+      },
+    },
   },
   contacts: {
-    title: "Контакты и реквизиты",
+    title: "Контакты",
+    groups: contactsGroups,
+    cta: {
+      title: "Рассчитать перевозку",
+      text: "Расскажите менеджеру, что и куда нужно доставить. Позвоните или напишите в мессенджер.",
+      links: contactsLinks,
+    },
   },
 };

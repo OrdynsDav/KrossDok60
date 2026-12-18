@@ -2,9 +2,11 @@
 import { cn } from "@/lib/cn";
 import styles from "./Button.module.scss";
 
+export type ButtonVariants = "primary" | "ghost"
+
 interface Props {
   href?: string;
-  variant?: "primary" | "ghost";
+  variant?: ButtonVariants;
   class?: string;
 }
 

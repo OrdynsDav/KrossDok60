@@ -7,9 +7,10 @@ interface Props {
   id?: string;
   alt?: boolean;
   class?: string;
+  wrapperClass?: string;
 }
 
-const { id, alt, class: className } = Astro.props;
+const { id, alt, class: className, wrapperClass } = Astro.props;
 const headingId = id && Astro.slots.has("head") ? `${id}-heading` : undefined;
 ---
 
@@ -19,7 +20,7 @@ const headingId = id && Astro.slots.has("head") ? `${id}-heading` : undefined;
   class={cn(styles.section, alt && styles.alt, className)}
 >
   <Container>
-    <div class={styles.wrapper}>
+    <div class={cn(styles.wrapper, wrapperClass)}>
       <slot name="head" />
       <slot />
     </div>

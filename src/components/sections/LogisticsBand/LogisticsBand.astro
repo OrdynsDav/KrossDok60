@@ -9,9 +9,15 @@ import Button from "@/components/shared/Button/Button.astro";
 const { title, link } = siteConfig.logisticsBand;
 ---
 
-<Section id="logistics-band" class={styles.root}>
-  <div class={styles.wrapper}>
-    <Text class={styles.title} as="h2" size="lg" leading="tight" weight="semibold">{title}</Text>
-    <Button href={link.href}>{link.title}</Button>
-  </div>
+<Section id="logistics-band" class={styles.root} wrapperClass={styles.wrapper}>
+  <Text
+    class={styles.title}
+    as="h2"
+    size="lg"
+    leading="tight"
+    weight="semibold"
+  >
+    {title}
+  </Text>
+  <Button href={link.href}>{link.title}</Button>
 </Section>

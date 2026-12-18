@@ -12,7 +12,7 @@ $col-gap: $gap-lg;
   padding: 0;
   list-style: none;
 
-  @include up("sm") {
+  @include up("xs") {
     grid-template-columns: repeat(2, 1fr);
     gap: $row-gap $col-gap;
   }
@@ -49,7 +49,7 @@ $col-gap: $gap-lg;
   }
 
   // 2 колонки: стрелка вправо, в конце ряда (2, 4) её нет
-  @include up("sm") {
+  @include up("xs") {
     &:not(:last-child)::after {
       left: auto;
       bottom: auto;
