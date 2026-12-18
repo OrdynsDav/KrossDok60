@@ -5,12 +5,17 @@ import Text from "@/components/shared/Text/Text.astro";
 import { siteConfig } from "@/config/site";
 import styles from "./Terms.module.scss";
 import CtaPanel from "@/components/shared/CtaPanel/CtaPanel.astro";
+import { sectionRoutes } from "@/data/routes";
 
 const { title, items, ctaPanel } = siteConfig.terms;
 ---
 
-<Section id="terms" class={styles.root}>
-  <SectionHead slot="head" id="terms-heading" title={title} />
+<Section id={sectionRoutes.terms.id} class={styles.root}>
+  <SectionHead
+    slot="head"
+    id={`${sectionRoutes.terms.id}-heading`}
+    title={title}
+  />
 
   <ul class={styles.list}>
     {

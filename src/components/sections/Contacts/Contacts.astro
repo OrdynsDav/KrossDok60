@@ -5,12 +5,17 @@ import styles from "./Contacts.module.scss";
 import { siteConfig } from "@/config/site";
 import Button from "@/components/shared/Button/Button.astro";
 import Text from "@/components/shared/Text/Text.astro";
+import { sectionRoutes } from "@/data/routes";
 
 const { title, groups, cta } = siteConfig.contacts;
 ---
 
-<Section id="contacts" class={styles.root}>
-  <SectionHead slot="head" id="contacts-heading" title={title} />
+<Section id={sectionRoutes.contacts.id} class={styles.root}>
+  <SectionHead
+    slot="head"
+    id={`${sectionRoutes.contacts.id}-heading`}
+    title={title}
+  />
 
   <div class={styles.layout}>
     <div class={styles.groups}>

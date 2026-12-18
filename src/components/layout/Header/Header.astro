@@ -2,16 +2,27 @@
 import Container from "@/components/shared/Container/Container.astro";
 import styles from "./Header.module.scss";
 import logo from "@/assets/logo.svg?raw";
+import { headerRoutes, sectionRoutes } from "@/data/routes";
 ---
 
 <header class={styles.root} data-site-header>
   <Container>
-    <div
-      class={styles.logo}
-      role="img"
-      aria-label="Логотип компании «Кросс-док 60»"
-      set:html={logo}
-    />
+    <div class={styles.inner}>
+      <a
+        class={styles.logo}
+        href={`/#${sectionRoutes.home.id}`}
+        aria-label="Кросс-док 60 — наверх"
+      >
+        <span set:html={logo} />
+      </a>
+      <nav class={styles.nav} aria-label="Основная навигация">
+        {headerRoutes.map((route) => (
+          <a class={styles.link} href={`#${route.id}`}>
+            {route.label}
+          </a>
+        ))}
+      </nav>
+    </div>
   </Container>
 </header>
 

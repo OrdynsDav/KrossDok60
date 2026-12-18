@@ -33,6 +33,58 @@
   }
 }
 
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap-xs;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  color: $color-white;
+}
+
+.link {
+  font-size: $text-xs;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 350ms ease,
+    opacity 200ms ease;
+
+  &[data-active="true"] {
+    opacity: 0.75;
+  }
+
+  @include hover-focus {
+    opacity: 0.75;
+  }
+}
+
+.root[data-scrolled="true"] .nav {
+  color: $color-primary;
+}
+
+@media (max-width: 47.999rem) {
+  .inner {
+    align-items: flex-start;
+  }
+
+  .nav {
+    max-width: 70%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .link {
+    font-size: 0.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .root,
   .logo {

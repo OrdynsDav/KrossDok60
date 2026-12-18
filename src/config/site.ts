@@ -1,13 +1,10 @@
 import { advantagesItems } from "@/data/advantages-items";
 import { contactsGroups, contactsLinks, phones } from "@/data/contacts";
+import { email, hrefs } from "@/data/contacts";
 import { processItems } from "@/data/process-items";
 import { servicesItems } from "@/data/services-items";
 import { termsItems } from "@/data/terms-items";
-
-const contacts = {
-  phone: "+79118981938",
-  mail: "narek.rafikovich@yandex.ru",
-};
+import { sectionHref } from "@/data/routes";
 
 export const siteConfig = {
   hero: {
@@ -15,10 +12,10 @@ export const siteConfig = {
     label:
       "Безопасная и оперативная доставка с учётом особенностей вашего груза. Разработаем маршрут, оформим сопроводительные документы и доставим в согласованное место и время.",
     links: [
-      { label: "Позвонить нам", href: `tel:${contacts.phone}` },
+      { label: "Позвонить нам", href: hrefs.phone(phones[0]) },
       {
         label: "Написать на почту",
-        href: `mailto:${contacts.mail}`,
+        href: hrefs.email(email),
         variant: "ghost",
       },
     ],
@@ -30,7 +27,7 @@ export const siteConfig = {
     text: "Не нашли нужную услугу? Опишите задачу, менеджер подберёт решение.",
     link: {
       label: "Обсудить задачу",
-      href: "#contacts",
+      href: sectionHref("contacts"),
     },
   },
   advantages: {
@@ -42,7 +39,7 @@ export const siteConfig = {
       "Мы можем заменить отдел логистики вашей компании или взять на себя часть его функций.",
     link: {
       title: "Обсудить сотрудничество",
-      href: "#contacts",
+      href: sectionHref("contacts"),
     },
   },
   process: {
@@ -58,7 +55,7 @@ export const siteConfig = {
       title:
         "Уточните, возможна ли перевозка вашего груза по нужному направлению.",
       link: {
-        href: "#contacts",
+        href: sectionHref("contacts"),
         label: "Узнать условия",
       },
     },

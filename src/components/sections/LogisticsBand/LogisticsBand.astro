@@ -5,11 +5,16 @@ import styles from "./LogisticsBand.module.scss";
 import { siteConfig } from "@/config/site";
 import Text from "@/components/shared/Text/Text.astro";
 import Button from "@/components/shared/Button/Button.astro";
+import { sectionRoutes } from "@/data/routes";
 
 const { title, link } = siteConfig.logisticsBand;
 ---
 
-<Section id="logistics-band" class={styles.root} wrapperClass={styles.wrapper}>
+<Section
+  id={sectionRoutes.logisticsBand.id}
+  class={styles.root}
+  wrapperClass={styles.wrapper}
+>
   <Text
     class={styles.title}
     as="h2"

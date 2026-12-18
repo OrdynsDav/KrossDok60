@@ -5,12 +5,18 @@ import Text from "@/components/shared/Text/Text.astro";
 import { siteConfig } from "@/config/site";
 import styles from "./Process.module.scss";
 import { processIcons } from "@/data/process-icons";
+import { sectionRoutes } from "@/data/routes";
 
 const { title, label, items } = siteConfig.process;
 ---
 
-<Section id="process" class={styles.root}>
-  <SectionHead slot="head" id="process-heading" title={title} label={label} />
+<Section id={sectionRoutes.process.id} class={styles.root}>
+  <SectionHead
+    slot="head"
+    id={`${sectionRoutes.process.id}-heading`}
+    title={title}
+    label={label}
+  />
 
   <ol class={styles.list}>
     {items.map(({ title, icon }, index) => {

@@ -5,12 +5,17 @@ import Text from "@/components/shared/Text/Text.astro";
 import { siteConfig } from "@/config/site";
 import styles from "./Advantages.module.scss";
 import { advantageIcons } from "@/data/advantage-icons";
+import { sectionRoutes } from "@/data/routes";
 
 const { title, items } = siteConfig.advantages;
 ---
 
-<Section id="advantages" class={styles.root}>
-  <SectionHead slot="head" id="advantages-heading" title={title} />
+<Section id={sectionRoutes.advantages.id} class={styles.root}>
+  <SectionHead
+    slot="head"
+    id={`${sectionRoutes.advantages.id}-heading`}
+    title={title}
+  />
 
   <ul class={styles.list}>
     {items.map(({ title, label, icon }) => (
