@@ -5,6 +5,7 @@ import Text from "@/components/shared/Text/Text.astro";
 import { siteConfig } from "@/config/site";
 import styles from "./Services.module.scss";
 import Button from "@/components/shared/Button/Button.astro";
+import CtaPanel from "@/components/shared/CtaPanel/CtaPanel.astro";
 
 const { title, label, items, text, link } = siteConfig.services;
 ---
@@ -24,8 +25,5 @@ const { title, label, items, text, link } = siteConfig.services;
       </li>
     ))}
   </ul>
-  <div class={styles.cta}>
-    <Text class={styles.text} weight="semibold">{text}</Text>
-    <Button href={link.href}>{link.label}</Button>
-  </div>
+  <CtaPanel title={text} link={link}/>
 </Section>

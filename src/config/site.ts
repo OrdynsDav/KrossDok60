@@ -1,6 +1,7 @@
 import { advantagesItems } from "@/data/advantages-items";
 import { processItems } from "@/data/process-items";
 import { servicesItems } from "@/data/services-items";
+import { termsItems } from "@/data/terms-items";
 
 const contacts = {
   phone: "+79118981938",
@@ -51,6 +52,14 @@ export const siteConfig = {
   },
   terms: {
     title: "Условия работы",
+    items: termsItems,
+    ctaPanel: {
+      title: "Уточните, возможна ли перевозка вашего груза по нужному направлению.",
+      link: {
+        href: "#contacts",
+        label: "Узнать условия"
+      }
+    }
   },
   contacts: {
     title: "Контакты и реквизиты",

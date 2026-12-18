@@ -1,7 +1,24 @@
 ---
-import styles from "./CtaPanel.module.scss"
+import { cn } from "@/lib/cn";
+import Button from "../Button/Button.astro";
+import Text from "../Text/Text.astro";
+import styles from "./CtaPanel.module.scss";
+
+type Props = {
+  class?: string;
+  title: string;
+  link: {
+    href: string;
+    label: string;
+  };
+};
+
+const { class: className, title, link } = Astro.props;
 ---
 
-<div class={styles.root}>
-  <slot />
+<div class={cn(styles.root, className)}>
+  <Text class={styles.text} weight="semibold">
+    {title}
+  </Text>
+  <Button href={link.href}>{link.label}</Button>
 </div>
