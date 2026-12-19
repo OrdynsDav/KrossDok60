@@ -1,7 +1,10 @@
 import type { ButtonVariants } from "@/components/shared/Button/Button.astro";
 
 // ===== Единственное место, где записаны контакты =====
-export const phones = ["+79118981938", "+79532409832"];
+export const phones = [
+  "+79118981938 - Саргсян Нарек Рафикович",
+  "+79532409832 - Полянский Максим Константинович",
+];
 export const email = "narek.rafikovich@yandex.ru";
 export const telegram = "narek_sargsyan"; // без @
 
@@ -25,7 +28,10 @@ export const contactsGroups: ContactGroup[] = [
     items: [
       {
         term: "Телефоны",
-        lines: phones.map((phone) => ({ text: phone, href: hrefs.phone(phone) })),
+        lines: phones.map((phone) => ({
+          text: phone,
+          href: hrefs.phone(phone),
+        })),
       },
       {
         term: "Почта",
@@ -33,9 +39,7 @@ export const contactsGroups: ContactGroup[] = [
       },
       {
         term: "Telegram",
-        lines: [
-          { text: telegram, href: hrefs.telegram(telegram) },
-        ],
+        lines: [{ text: telegram, href: hrefs.telegram(telegram) }],
       },
       { term: "График", lines: [{ text: "Пн–Пт, 9:00–17:00" }] },
     ],
@@ -47,7 +51,11 @@ export const contactsGroups: ContactGroup[] = [
       { term: "ИНН / ОГРН", lines: [{ text: "6000015840 / 1266000000958" }] },
       {
         term: "Юр. адрес",
-        lines: [{ text: "180006, Псковская область, г. Псков, Старотекстильная ул., д. 28а" }],
+        lines: [
+          {
+            text: "180006, Псковская область, г. Псков, Старотекстильная ул., д. 28а",
+          },
+        ],
       },
     ],
   },
